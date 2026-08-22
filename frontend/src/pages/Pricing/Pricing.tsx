@@ -1,57 +1,57 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Check, Zap, ArrowRight, Crown, Sparkles } from 'lucide-react';
+import { Check, Zap, ArrowRight, Crown, Star } from 'lucide-react';
 import './Pricing.css';
 
 const plans = [
   {
     name: 'Starter',
-    price: 'Gratuit',
-    priceDetail: 'pour commencer',
-    description: 'Parfait pour tester et explorer nos APIs.',
+    price: 'Free',
+    priceDetail: 'to get started',
+    description: 'Perfect for testing and exploring our APIs.',
     color: 'basic',
     features: [
-      '100 crédits inclus',
-      '3 APIs disponibles',
-      'Clé API unique',
-      'Dashboard de suivi',
-      'Support communautaire',
+      '100 credits included',
+      '3 available APIs',
+      'Unique API key',
+      'Usage dashboard',
+      'Community support',
     ],
-    cta: 'Commencer gratuitement',
+    cta: 'Start for free',
     popular: false,
   },
   {
     name: 'Pro',
-    price: '29€',
-    priceDetail: '/ mois',
-    description: 'Pour les développeurs et les petites équipes.',
+    price: '$29',
+    priceDetail: '/ month',
+    description: 'For developers and small teams.',
     color: 'pro',
     features: [
-      '5 000 crédits / mois',
-      '3 APIs disponibles',
-      'Priorité de traitement',
-      'Support prioritaire',
-      'Statistiques avancées',
+      '5,000 credits / month',
+      '3 available APIs',
+      'Priority processing',
+      'Priority support',
+      'Advanced statistics',
       'Webhooks',
     ],
-    cta: 'Choisir Pro',
+    cta: 'Choose Pro',
     popular: true,
   },
   {
     name: 'Enterprise',
-    price: 'Sur mesure',
-    priceDetail: 'contactez-nous',
-    description: 'Pour les entreprises avec des besoins spécifiques.',
+    price: 'Custom',
+    priceDetail: 'contact us',
+    description: 'For organizations with specific needs.',
     color: 'enterprise',
     features: [
-      'Crédits illimités',
-      'APIs personnalisées',
-      'SLA garanti',
-      'Support dédié 24/7',
-      'Déploiement on-premise',
-      'Intégration sur mesure',
+      'Unlimited credits',
+      'Custom APIs',
+      'Guaranteed SLA',
+      '24/7 dedicated support',
+      'On-premise deployment',
+      'Custom integration',
     ],
-    cta: 'Nous contacter',
+    cta: 'Contact Us',
     popular: false,
   },
 ];
@@ -62,17 +62,16 @@ export default function Pricing() {
   return (
     <div className="pricing-page">
       <div className="pricing-bg">
-        <div className="pricing-glow" />
       </div>
 
       <div className="pricing-header">
         <div className="section-badge">
           <Crown size={14} />
-          Tarifs
+          Pricing
         </div>
-        <h1>Des tarifs simples et <span className="gradient-text">transparents</span></h1>
+        <h1>Simple and <span className="gradient-text">transparent</span> pricing</h1>
         <p>
-          Commencez gratuitement, évoluez selon vos besoins. Pas de frais cachés.
+          Start for free, scale as you grow. No hidden fees.
         </p>
       </div>
 
@@ -81,8 +80,8 @@ export default function Pricing() {
           <div key={plan.name} className={`pricing-card ${plan.popular ? 'popular' : ''}`}>
             {plan.popular && (
               <div className="popular-badge">
-                <Sparkles size={12} />
-                Le plus populaire
+                <Star size={12} fill="currentColor" />
+                Most Popular
               </div>
             )}
 
@@ -117,23 +116,23 @@ export default function Pricing() {
       </div>
 
       <div className="pricing-faq">
-        <h2>Questions fréquentes</h2>
+        <h2>Frequently Asked Questions</h2>
         <div className="faq-grid">
           <div className="faq-item">
-            <h4>Qu'est-ce qu'un crédit ?</h4>
-            <p>Un crédit = un appel API. Chaque fois que vous envoyez une image à l'un de nos services, un crédit est déduit de votre solde.</p>
+            <h4>What is a credit?</h4>
+            <p>One credit = one API call. Every time you send an image to one of our services, one credit is deducted from your balance.</p>
           </div>
           <div className="faq-item">
-            <h4>Puis-je changer de plan ?</h4>
-            <p>Oui, vous pouvez passer d'un plan à l'autre à tout moment. Le changement prend effet immédiatement.</p>
+            <h4>Can I change my plan?</h4>
+            <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.</p>
           </div>
           <div className="faq-item">
-            <h4>Mes crédits expirent-ils ?</h4>
-            <p>Les crédits du plan Starter n'expirent pas. Les crédits Pro sont renouvelés chaque mois.</p>
+            <h4>Do my credits expire?</h4>
+            <p>Starter plan credits do not expire. Pro credits are renewed on a monthly basis.</p>
           </div>
           <div className="faq-item">
-            <h4>Quels formats d'images sont supportés ?</h4>
-            <p>Nous supportons PNG, JPG, JPEG et WEBP. La taille maximum est de 10 Mo par image.</p>
+            <h4>What image formats are supported?</h4>
+            <p>We support PNG, JPG, JPEG, and WEBP formats. The maximum size is 10 MB per image.</p>
           </div>
         </div>
       </div>

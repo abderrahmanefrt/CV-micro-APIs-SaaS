@@ -23,7 +23,7 @@ export default function LoginPage() {
       login(res.email, res.api_key);
       navigate('/dashboard');
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Identifiants incorrects');
+      setError(err instanceof Error ? err.message : 'Invalid credentials');
     } finally {
       setLoading(false);
     }
@@ -31,18 +31,13 @@ export default function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-bg">
-        <div className="auth-glow auth-glow-1" />
-        <div className="auth-glow auth-glow-2" />
-      </div>
-
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-icon">
             <LogIn size={24} />
           </div>
-          <h1>Connexion</h1>
-          <p>Accédez à votre dashboard</p>
+          <h1>Welcome back</h1>
+          <p>Access your dashboard</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -59,21 +54,21 @@ export default function LoginPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="vous@exemple.com"
+              placeholder="you@example.com"
               required
               autoFocus
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="login-password">Mot de passe</label>
+            <label htmlFor="login-password">Password</label>
             <div className="input-with-icon">
               <input
                 id="login-password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Votre mot de passe"
+                placeholder="Your password"
                 required
               />
               <button
@@ -91,7 +86,7 @@ export default function LoginPage() {
               <span className="spinner" />
             ) : (
               <>
-                Se connecter
+                Log in
                 <ArrowRight size={18} />
               </>
             )}
@@ -100,8 +95,8 @@ export default function LoginPage() {
 
         <div className="auth-footer">
           <p>
-            Pas encore de compte ?{' '}
-            <Link to="/register">Créer un compte</Link>
+            Don't have an account?{' '}
+            <Link to="/register">Sign up</Link>
           </p>
         </div>
       </div>

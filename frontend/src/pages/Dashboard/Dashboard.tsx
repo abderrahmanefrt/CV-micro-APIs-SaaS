@@ -31,11 +31,11 @@ export default function Dashboard() {
       <div className="dashboard-header">
         <div className="dashboard-header-text">
           <h1>Dashboard</h1>
-          <p>Bienvenue, <strong>{email}</strong></p>
+          <p>Welcome, <strong>{email}</strong></p>
         </div>
         <Link to="/playground" className="btn btn-primary btn-md">
           <Zap size={16} />
-          Tester les APIs
+          Test APIs
           <ArrowRight size={16} />
         </Link>
       </div>
@@ -47,7 +47,7 @@ export default function Dashboard() {
             <Zap size={22} />
           </div>
           <div className="stat-card-info">
-            <span className="stat-card-label">Crédits restants</span>
+            <span className="stat-card-label">Remaining Credits</span>
             <span className="stat-card-value">{credits}</span>
           </div>
           <div className="stat-card-bar">
@@ -63,7 +63,7 @@ export default function Dashboard() {
             <Activity size={22} />
           </div>
           <div className="stat-card-info">
-            <span className="stat-card-label">Appels aujourd'hui</span>
+            <span className="stat-card-label">Calls Today</span>
             <span className="stat-card-value">{100 - credits}</span>
           </div>
         </div>
@@ -73,8 +73,8 @@ export default function Dashboard() {
             <TrendingUp size={22} />
           </div>
           <div className="stat-card-info">
-            <span className="stat-card-label">Crédits utilisés</span>
-            <span className="stat-card-value">{100 - credits}%</span>
+            <span className="stat-card-label">Credits Used</span>
+            <span className="stat-card-value">{Math.max(100 - credits, 0)}%</span>
           </div>
         </div>
       </div>
@@ -83,13 +83,13 @@ export default function Dashboard() {
       <div className="dashboard-section">
         <div className="section-title">
           <Key size={18} />
-          <h2>Votre clé API</h2>
+          <h2>Your API Key</h2>
         </div>
 
         <div className="api-key-card">
           <p className="api-key-description">
-            Utilisez cette clé dans l'en-tête <code>x-api-key</code> de vos requêtes HTTP.
-            Gardez-la secrète et ne la partagez jamais.
+            Use this key in the <code>x-api-key</code> header of your HTTP requests.
+            Keep it secret and never share it via client-side code.
           </p>
 
           <div className="api-key-display">
@@ -100,14 +100,14 @@ export default function Dashboard() {
               <button
                 className="icon-btn"
                 onClick={() => setShowKey(!showKey)}
-                title={showKey ? 'Masquer' : 'Afficher'}
+                title={showKey ? 'Hide' : 'Show'}
               >
                 {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
               <button
                 className="icon-btn"
                 onClick={copyApiKey}
-                title="Copier"
+                title="Copy API key"
               >
                 {copied ? <Check size={16} className="text-success" /> : <Copy size={16} />}
               </button>
@@ -117,7 +117,7 @@ export default function Dashboard() {
           {copied && (
             <div className="copy-toast">
               <Check size={14} />
-              Clé copiée dans le presse-papiers
+              API Key copied to clipboard
             </div>
           )}
         </div>
@@ -127,7 +127,7 @@ export default function Dashboard() {
       <div className="dashboard-section">
         <div className="section-title">
           <Activity size={18} />
-          <h2>Services disponibles</h2>
+          <h2>Available Services</h2>
         </div>
 
         <div className="quick-services">
@@ -137,7 +137,7 @@ export default function Dashboard() {
             </div>
             <div className="qs-info">
               <h3>OCR</h3>
-              <p>Extraction de texte depuis une image</p>
+              <p>Extract text from an image</p>
             </div>
             <code className="qs-endpoint">POST /api/ocr</code>
             <ArrowRight size={18} className="qs-arrow" />
@@ -149,7 +149,7 @@ export default function Dashboard() {
             </div>
             <div className="qs-info">
               <h3>Remove BG</h3>
-              <p>Supprimer l'arrière-plan d'une image</p>
+              <p>Remove the background from an image</p>
             </div>
             <code className="qs-endpoint">POST /api/remove-bg</code>
             <ArrowRight size={18} className="qs-arrow" />
@@ -160,8 +160,8 @@ export default function Dashboard() {
               <Search size={24} />
             </div>
             <div className="qs-info">
-              <h3>Détection d'objets</h3>
-              <p>Identifier les objets dans une image</p>
+              <h3>Object Detection</h3>
+              <p>Identify objects within an image</p>
             </div>
             <code className="qs-endpoint">POST /api/detect-objects</code>
             <ArrowRight size={18} className="qs-arrow" />
@@ -173,7 +173,7 @@ export default function Dashboard() {
       <div className="dashboard-section">
         <div className="section-title">
           <Key size={18} />
-          <h2>Exemple d'utilisation</h2>
+          <h2>Usage Example</h2>
         </div>
 
         <div className="code-example">
@@ -189,10 +189,10 @@ export default function Dashboard() {
             <pre className="code-content">
               <code>{`import requests
 
-# Votre clé API
-API_KEY = "${showKey && apiKey ? apiKey : 'votre_clé_api'}"
+# Your API Key
+API_KEY = "${showKey && apiKey ? apiKey : 'your_api_key'}"
 
-# Appel OCR
+# OCR Call
 response = requests.post(
     "http://localhost:8000/api/ocr",
     headers={"x-api-key": API_KEY},
@@ -200,8 +200,8 @@ response = requests.post(
 )
 
 result = response.json()
-print(result["texte_extrait"])
-print(f"Crédits restants: {result['credits_restants']}")`}</code>
+print(result["extracted_text"])
+print(f"Remaining credits: {result['credits_restants']}")`}</code>
             </pre>
           </div>
         </div>

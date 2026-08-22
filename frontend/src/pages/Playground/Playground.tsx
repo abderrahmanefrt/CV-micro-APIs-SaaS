@@ -23,7 +23,7 @@ const services: ServiceInfo[] = [
   {
     id: 'ocr',
     name: 'OCR',
-    description: 'Extraire le texte d\'une image',
+    description: 'Extract text from an image',
     endpoint: 'POST /api/ocr',
     icon: <ScanText size={22} />,
     color: 'violet',
@@ -31,15 +31,15 @@ const services: ServiceInfo[] = [
   {
     id: 'remove-bg',
     name: 'Remove BG',
-    description: 'Supprimer l\'arrière-plan',
+    description: 'Remove the background',
     endpoint: 'POST /api/remove-bg',
     icon: <Eraser size={22} />,
     color: 'cyan',
   },
   {
     id: 'detect',
-    name: 'Détection',
-    description: 'Détecter les objets',
+    name: 'Detection',
+    description: 'Detect objects',
     endpoint: 'POST /api/detect-objects',
     icon: <Search size={22} />,
     color: 'emerald',
@@ -73,11 +73,11 @@ export default function Playground() {
 
   const handleFileSelect = (selectedFile: File) => {
     if (!selectedFile.type.startsWith('image/')) {
-      setError('Veuillez sélectionner une image (PNG, JPG, etc.)');
+      setError('Please select an image (PNG, JPG, etc.)');
       return;
     }
     if (selectedFile.size > 10 * 1024 * 1024) {
-      setError('L\'image ne doit pas dépasser 10 Mo');
+      setError('Image must not exceed 10 MB');
       return;
     }
     setFile(selectedFile);
@@ -123,20 +123,28 @@ export default function Playground() {
           break;
         }
         case 'remove-bg': {
-          const blob = await callRemoveBg(file, apiKey);
-          setBgResult(URL.createObjectURL(blob));
-          updateCredits(credits - 1);
+          const res = await callRemoveBg(file, apiKey);
+          setBgResult(URL.createObjectURL(res.blob));
+          if (res.credits_restants !== undefined) {
+            updateCredits(res.credits_restants);
+          } else {
+            updateCredits(credits - 1);
+          }
           break;
         }
         case 'detect': {
           const res = await callDetect(file, apiKey);
           setDetectResult(res.detections);
-          updateCredits(credits - 1);
+          if (res.credits_restants !== undefined) {
+            updateCredits(res.credits_restants);
+          } else {
+            updateCredits(credits - 1);
+          }
           break;
         }
       }
     } catch {
-      setError('Une erreur est survenue. Vérifiez votre clé API et vos crédits.');
+      setError('An error occurred. Check your API key and credits.');
     } finally {
       setLoading(false);
     }
@@ -146,7 +154,7 @@ export default function Playground() {
     if (bgResult) {
       const a = document.createElement('a');
       a.href = bgResult;
-      a.download = 'image-sans-fond.png';
+      a.download = 'image-no-bg.png';
       a.click();
     }
   };
@@ -157,10 +165,10 @@ export default function Playground() {
     <div className="playground">
       <div className="playground-header">
         <h1>API Playground</h1>
-        <p>Testez les services de computer vision en temps réel</p>
+        <p>Test computer vision services in real-time</p>
         <div className="playground-credits">
           <Zap size={14} />
-          <span>{credits} crédits restants</span>
+          <span>{credits} credits remaining</span>
         </div>
       </div>
 
@@ -186,7 +194,7 @@ export default function Playground() {
         <div className="playground-panel">
           <h3 className="panel-title">
             <ImageIcon size={18} />
-            Image source
+            Source Image
           </h3>
 
           {!preview ? (
@@ -202,12 +210,12 @@ export default function Playground() {
                 <Upload size={32} />
               </div>
               <p className="drop-title">
-                Glissez-déposez une image ici
+                Drag and drop an image here
               </p>
               <p className="drop-subtitle">
-                ou cliquez pour sélectionner un fichier
+                or click to browse a file
               </p>
-              <span className="drop-formats">PNG, JPG, WEBP — Max 10 Mo</span>
+              <span className="drop-formats">PNG, JPG, WEBP — Max 10 MB</span>
             </div>
           ) : (
             <div className="preview-zone">
@@ -215,12 +223,12 @@ export default function Playground() {
               <div className="preview-info">
                 <span className="preview-name">{file?.name}</span>
                 <span className="preview-size">
-                  {file && (file.size / 1024).toFixed(1)} Ko
+                  {file && (file.size / 1024).toFixed(1)} KB
                 </span>
               </div>
               <button className="preview-remove" onClick={reset}>
                 <Trash2 size={16} />
-                Changer d'image
+                Change image
               </button>
             </div>
           )}
@@ -251,13 +259,13 @@ export default function Playground() {
             {loading ? (
               <>
                 <Loader2 size={18} className="spinning" />
-                Traitement en cours...
+                Processing...
               </>
             ) : (
               <>
                 {services.find(s => s.id === activeService)?.icon}
-                Lancer {services.find(s => s.id === activeService)?.name}
-                <span className="cost-badge">-1 crédit</span>
+                Run {services.find(s => s.id === activeService)?.name}
+                <span className="cost-badge">-1 credit</span>
               </>
             )}
           </button>
@@ -267,7 +275,7 @@ export default function Playground() {
         <div className="playground-panel result-panel">
           <h3 className="panel-title">
             <CheckCircle2 size={18} />
-            Résultat
+            Result
           </h3>
 
           {!hasResult && !loading && (
@@ -275,15 +283,15 @@ export default function Playground() {
               <div className="result-empty-icon">
                 {services.find(s => s.id === activeService)?.icon}
               </div>
-              <p>Les résultats apparaîtront ici</p>
-              <span>Uploadez une image et lancez le traitement</span>
+              <p>Results will appear here</p>
+              <span>Upload an image and run the service</span>
             </div>
           )}
 
           {loading && (
             <div className="result-loading">
               <Loader2 size={36} className="spinning" />
-              <p>Analyse en cours...</p>
+              <p>Analyzing...</p>
             </div>
           )}
 
@@ -292,7 +300,7 @@ export default function Playground() {
             <div className="result-content animate-fade-in">
               <div className="result-badge result-badge-success">
                 <CheckCircle2 size={14} />
-                Texte extrait avec succès
+                Text extracted successfully
               </div>
               <div className="ocr-result">
                 <pre>{ocrResult}</pre>
@@ -305,15 +313,15 @@ export default function Playground() {
             <div className="result-content animate-fade-in">
               <div className="result-badge result-badge-success">
                 <CheckCircle2 size={14} />
-                Fond supprimé avec succès
+                Background removed successfully
               </div>
               <div className="bg-result">
                 <div className="bg-result-image-wrap">
-                  <img src={bgResult} alt="Résultat sans fond" />
+                  <img src={bgResult} alt="No background result" />
                 </div>
                 <button className="download-btn" onClick={downloadResult}>
                   <Download size={16} />
-                  Télécharger le PNG
+                  Download PNG
                 </button>
               </div>
             </div>
@@ -324,11 +332,11 @@ export default function Playground() {
             <div className="result-content animate-fade-in">
               <div className="result-badge result-badge-success">
                 <CheckCircle2 size={14} />
-                {detectResult.length} objet(s) détecté(s)
+                {detectResult.length} object(s) detected
               </div>
               <div className="detect-result">
                 {detectResult.length === 0 ? (
-                  <p className="detect-empty">Aucun objet détecté dans cette image.</p>
+                  <p className="detect-empty">No objects detected in this image.</p>
                 ) : (
                   <div className="detect-list">
                     {detectResult.map((d, i) => (

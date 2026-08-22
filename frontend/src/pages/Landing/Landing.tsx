@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   Eye, ScanText, Eraser, Search, Zap, Shield, Clock,
-  Code2, ArrowRight, ChevronRight, Sparkles, Globe
+  Code2, ArrowRight, ChevronRight, Globe, Server
 } from 'lucide-react';
 import './Landing.css';
 
@@ -14,29 +14,27 @@ export default function Landing() {
       {/* Hero */}
       <section className="hero">
         <div className="hero-bg">
-          <div className="hero-glow hero-glow-1" />
-          <div className="hero-glow hero-glow-2" />
           <div className="hero-grid" />
         </div>
 
         <div className="hero-content">
           <div className="hero-badge">
-            <Sparkles size={14} />
-            <span>Plateforme de Computer Vision</span>
+            <Server size={14} />
+            <span>Computer Vision Infrastructure</span>
             <ChevronRight size={14} />
           </div>
 
           <h1 className="hero-title">
-            La puissance de la
+            The power of
             <br />
             <span className="gradient-text">Computer Vision</span>
             <br />
-            en une API
+            in one API
           </h1>
 
           <p className="hero-description">
-            Intégrez l'OCR, la suppression de fond et la détection d'objets dans vos
-            applications en quelques lignes de code. Simple, rapide, puissant.
+            Integrate OCR, background removal, and object detection into your
+            applications with just a few lines of code. Simple, fast, powerful.
           </p>
 
           <div className="hero-actions">
@@ -45,29 +43,29 @@ export default function Landing() {
               className="btn btn-primary btn-lg"
             >
               <Zap size={18} />
-              Commencer gratuitement
+              Start for free
               <ArrowRight size={18} />
             </Link>
             <Link to="/docs" className="btn btn-ghost btn-lg">
               <Code2 size={18} />
-              Voir la documentation
+              View Documentation
             </Link>
           </div>
 
           <div className="hero-stats">
             <div className="stat">
               <span className="stat-number">3</span>
-              <span className="stat-label">APIs disponibles</span>
+              <span className="stat-label">Available APIs</span>
             </div>
             <div className="stat-divider" />
             <div className="stat">
               <span className="stat-number">100</span>
-              <span className="stat-label">Crédits gratuits</span>
+              <span className="stat-label">Free Credits</span>
             </div>
             <div className="stat-divider" />
             <div className="stat">
               <span className="stat-number">&lt;2s</span>
-              <span className="stat-label">Temps de réponse</span>
+              <span className="stat-label">Response Time</span>
             </div>
           </div>
         </div>
@@ -88,12 +86,12 @@ export default function Landing() {
 
 response = requests.post(
     "https://api.visionapi.io/api/ocr",
-    headers={"x-api-key": "votre_clé_api"},
+    headers={"x-api-key": "your_api_key"},
     files={"file": open("image.png", "rb")}
 )
 
 print(response.json())
-# {"texte_extrait": "Bonjour le monde !"}`}</code>
+# {"extracted_text": "Hello world!"}`}</code>
             </pre>
           </div>
         </div>
@@ -107,8 +105,8 @@ print(response.json())
               <Globe size={14} />
               Services
             </div>
-            <h2>Trois APIs puissantes, <span className="gradient-text">une seule plateforme</span></h2>
-            <p>Chaque service est optimisé pour la performance et la précision.</p>
+            <h2>Three powerful APIs, <span className="gradient-text">one platform</span></h2>
+            <p>Each service is optimized for performance and accuracy.</p>
           </div>
 
           <div className="services-grid">
@@ -116,38 +114,38 @@ print(response.json())
               <div className="service-icon service-icon-ocr">
                 <ScanText size={28} />
               </div>
-              <h3>OCR — Extraction de texte</h3>
+              <h3>OCR — Text Extraction</h3>
               <p>
-                Extrayez le texte de n'importe quelle image avec une précision remarquable.
-                Support multilingue et reconnaissance de documents complexes.
+                Extract text from any image with remarkable accuracy.
+                Multilingual support and complex document recognition.
               </p>
               <div className="service-endpoint">
                 <code>POST /api/ocr</code>
               </div>
               <ul className="service-features">
-                <li>Support multilingue</li>
+                <li>Multilingual support</li>
                 <li>Documents & photos</li>
-                <li>Haute précision</li>
+                <li>High accuracy</li>
               </ul>
             </div>
 
             <div className="service-card featured">
-              <div className="service-popular">Populaire</div>
+              <div className="service-popular">Popular</div>
               <div className="service-icon service-icon-bg">
                 <Eraser size={28} />
               </div>
-              <h3>Remove BG — Suppression de fond</h3>
+              <h3>Remove BG — Background Removal</h3>
               <p>
-                Supprimez automatiquement l'arrière-plan de vos images.
-                Résultats professionnels en quelques secondes.
+                Automatically remove the background from your images.
+                Professional results in seconds.
               </p>
               <div className="service-endpoint">
                 <code>POST /api/remove-bg</code>
               </div>
               <ul className="service-features">
-                <li>Découpe précise</li>
-                <li>Fond transparent PNG</li>
-                <li>Portraits & objets</li>
+                <li>Precise cutouts</li>
+                <li>Transparent PNG</li>
+                <li>Portraits & objects</li>
               </ul>
             </div>
 
@@ -155,18 +153,18 @@ print(response.json())
               <div className="service-icon service-icon-detect">
                 <Search size={28} />
               </div>
-              <h3>Detect — Détection d'objets</h3>
+              <h3>Detect — Object Detection</h3>
               <p>
-                Identifiez et localisez automatiquement les objets dans vos images
-                grâce à YOLOv8, le modèle le plus rapide.
+                Automatically identify and locate objects in your images
+                using YOLOv8, the fastest model available.
               </p>
               <div className="service-endpoint">
                 <code>POST /api/detect-objects</code>
               </div>
               <ul className="service-features">
-                <li>80+ classes d'objets</li>
+                <li>80+ object classes</li>
                 <li>Bounding boxes</li>
-                <li>Score de confiance</li>
+                <li>Confidence scores</li>
               </ul>
             </div>
           </div>
@@ -179,10 +177,10 @@ print(response.json())
           <div className="section-header">
             <div className="section-badge">
               <Zap size={14} />
-              Comment ça marche
+              How it works
             </div>
-            <h2>Prêt en <span className="gradient-text">3 étapes</span></h2>
-            <p>Commencez à utiliser nos APIs en moins de 5 minutes.</p>
+            <h2>Ready in <span className="gradient-text">3 steps</span></h2>
+            <p>Start using our APIs in under 5 minutes.</p>
           </div>
 
           <div className="steps-grid">
@@ -191,8 +189,8 @@ print(response.json())
               <div className="step-icon">
                 <Shield size={24} />
               </div>
-              <h3>Créez votre compte</h3>
-              <p>Inscrivez-vous gratuitement et recevez votre clé API unique avec 100 crédits offerts.</p>
+              <h3>Create your account</h3>
+              <p>Sign up for free and receive your unique API key with 100 free credits.</p>
             </div>
 
             <div className="step-connector">
@@ -204,8 +202,8 @@ print(response.json())
               <div className="step-icon">
                 <Code2 size={24} />
               </div>
-              <h3>Intégrez l'API</h3>
-              <p>Envoyez vos images via HTTP avec votre clé API. Compatible avec tous les langages.</p>
+              <h3>Integrate the API</h3>
+              <p>Send your images via HTTP with your API key. Compatible with all languages.</p>
             </div>
 
             <div className="step-connector">
@@ -217,8 +215,8 @@ print(response.json())
               <div className="step-icon">
                 <Eye size={24} />
               </div>
-              <h3>Recevez les résultats</h3>
-              <p>Obtenez vos résultats en JSON en moins de 2 secondes. Simple et efficace.</p>
+              <h3>Get Results</h3>
+              <p>Receive your JSON results in under 2 seconds. Simple and efficient.</p>
             </div>
           </div>
         </div>
@@ -229,32 +227,32 @@ print(response.json())
         <div className="section-container">
           <div className="section-header">
             <div className="section-badge">
-              <Sparkles size={14} />
-              Avantages
+              <Server size={14} />
+              Benefits
             </div>
-            <h2>Pourquoi choisir <span className="gradient-text">VisionAPI</span> ?</h2>
+            <h2>Why choose <span className="gradient-text">VisionAPI</span>?</h2>
           </div>
 
           <div className="features-grid">
             <div className="feature-card">
               <Zap size={22} className="feature-icon" />
-              <h4>Ultra rapide</h4>
-              <p>Temps de réponse inférieur à 2 secondes pour tous les services.</p>
+              <h4>Ultra fast</h4>
+              <p>Response time under 2 seconds for all services.</p>
             </div>
             <div className="feature-card">
               <Shield size={22} className="feature-icon" />
-              <h4>Sécurisé</h4>
-              <p>Authentification par clé API. Vos données sont protégées.</p>
+              <h4>Secure</h4>
+              <p>API key authentication. Your data is protected.</p>
             </div>
             <div className="feature-card">
               <Code2 size={22} className="feature-icon" />
-              <h4>Simple à intégrer</h4>
-              <p>API REST standard. Compatible avec tous les langages de programmation.</p>
+              <h4>Easy to integrate</h4>
+              <p>Standard REST API. Compatible with all programming languages.</p>
             </div>
             <div className="feature-card">
               <Clock size={22} className="feature-icon" />
-              <h4>Système de crédits</h4>
-              <p>Payez uniquement ce que vous utilisez. 100 crédits gratuits pour commencer.</p>
+              <h4>Credit System</h4>
+              <p>Pay only for what you use. 100 free credits to get started.</p>
             </div>
           </div>
         </div>
@@ -265,19 +263,18 @@ print(response.json())
         <div className="section-container">
           <div className="cta-card">
             <div className="cta-bg">
-              <div className="cta-glow" />
             </div>
-            <h2>Prêt à commencer ?</h2>
+            <h2>Ready to start?</h2>
             <p>
-              Créez votre compte gratuitement et commencez à utiliser nos APIs
-              de computer vision dès maintenant.
+              Create your free account and start using our computer vision
+              APIs right away.
             </p>
             <Link
               to={isAuthenticated ? '/playground' : '/register'}
               className="btn btn-primary btn-lg"
             >
               <Zap size={18} />
-              Démarrer avec 100 crédits gratuits
+              Start with 100 free credits
               <ArrowRight size={18} />
             </Link>
           </div>
@@ -294,25 +291,25 @@ print(response.json())
               </div>
               <span className="logo-text">Vision<span className="logo-accent">API</span></span>
             </div>
-            <p>Plateforme de Computer Vision as a Service</p>
+            <p>Computer Vision as a Service Platform</p>
           </div>
           <div className="footer-links">
             <div className="footer-col">
-              <h4>Produit</h4>
+              <h4>Product</h4>
               <Link to="/docs">Documentation</Link>
-              <Link to="/pricing">Tarifs</Link>
+              <Link to="/pricing">Pricing</Link>
               <Link to="/playground">Playground</Link>
             </div>
             <div className="footer-col">
-              <h4>Compte</h4>
-              <Link to="/register">Inscription</Link>
-              <Link to="/login">Connexion</Link>
+              <h4>Account</h4>
+              <Link to="/register">Sign up</Link>
+              <Link to="/login">Log in</Link>
               <Link to="/dashboard">Dashboard</Link>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2026 VisionAPI. Tous droits réservés.</p>
+          <p>© 2026 VisionAPI. All rights reserved.</p>
         </div>
       </footer>
     </div>

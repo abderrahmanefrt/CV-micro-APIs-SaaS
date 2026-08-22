@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { registerUser } from '../../services/api';
-import { Eye, EyeOff, UserPlus, ArrowRight, Sparkles, Zap } from 'lucide-react';
+import { Eye, EyeOff, UserPlus, ArrowRight, Check, Zap } from 'lucide-react';
 import './Auth.css';
 
 export default function RegisterPage() {
@@ -20,11 +20,11 @@ export default function RegisterPage() {
     setError('');
 
     if (password !== confirmPassword) {
-      setError('Les mots de passe ne correspondent pas');
+      setError('Passwords do not match');
       return;
     }
     if (password.length < 6) {
-      setError('Le mot de passe doit contenir au moins 6 caractères');
+      setError('Password must contain at least 6 characters');
       return;
     }
 
@@ -34,7 +34,7 @@ export default function RegisterPage() {
       login(res.email, res.api_key);
       navigate('/dashboard');
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de l\'inscription');
+      setError(err instanceof Error ? err.message : 'Error during registration');
     } finally {
       setLoading(false);
     }
@@ -42,18 +42,13 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-bg">
-        <div className="auth-glow auth-glow-1" />
-        <div className="auth-glow auth-glow-2" />
-      </div>
-
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-icon">
             <UserPlus size={24} />
           </div>
-          <h1>Créer un compte</h1>
-          <p>Commencez avec 100 crédits gratuits</p>
+          <h1>Create an account</h1>
+          <p>Start with 100 free credits</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -70,21 +65,21 @@ export default function RegisterPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="vous@exemple.com"
+              placeholder="you@example.com"
               required
               autoFocus
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="register-password">Mot de passe</label>
+            <label htmlFor="register-password">Password</label>
             <div className="input-with-icon">
               <input
                 id="register-password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 caractères"
+                placeholder="Minimum 6 characters"
                 required
                 minLength={6}
               />
@@ -99,13 +94,13 @@ export default function RegisterPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="register-confirm">Confirmer le mot de passe</label>
+            <label htmlFor="register-confirm">Confirm Password</label>
             <input
               id="register-confirm"
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Retapez votre mot de passe"
+              placeholder="Retype your password"
               required
             />
           </div>
@@ -115,8 +110,8 @@ export default function RegisterPage() {
               <span className="spinner" />
             ) : (
               <>
-                <Sparkles size={18} />
-                Créer mon compte
+                <Check size={18} />
+                Create account
                 <ArrowRight size={18} />
               </>
             )}
@@ -124,14 +119,14 @@ export default function RegisterPage() {
 
           <div className="auth-bonus">
             <Zap size={14} />
-            <span>100 crédits offerts à l'inscription</span>
+            <span>100 credits free upon registration</span>
           </div>
         </form>
 
         <div className="auth-footer">
           <p>
-            Déjà un compte ?{' '}
-            <Link to="/login">Se connecter</Link>
+            Already have an account?{' '}
+            <Link to="/login">Log in</Link>
           </p>
         </div>
       </div>

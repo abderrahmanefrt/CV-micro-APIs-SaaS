@@ -18,6 +18,7 @@ export interface DetectionResult {
 
 export interface DetectResponse {
   detections: DetectionResult[];
+  credits_restants?: number;
 }
 
 export async function registerUser(email: string, password: string): Promise<RegisterResponse> {
@@ -58,7 +59,7 @@ export async function callOcr(file: File, apiKey: string): Promise<OcrResponse> 
   return res.json();
 }
 
-export async function callRemoveBg(file: File, apiKey: string): Promise<Blob> {
+export async function callRemoveBg(file: File, apiKey: string): Promise<{ blob: Blob, credits_restants?: number }> {
   const formData = new FormData();
   formData.append('file', file);
   const res = await fetch(`${API_BASE}/api/remove-bg`, {
@@ -67,7 +68,11 @@ export async function callRemoveBg(file: File, apiKey: string): Promise<Blob> {
     body: formData,
   });
   if (!res.ok) throw new Error('Erreur Remove BG');
-  return res.blob();
+  
+  const creditsHeader = res.headers.get('x-credits-restants');
+  const credits_restants = creditsHeader ? parseInt(creditsHeader, 10) : undefined;
+  
+  return { blob: await res.blob(), credits_restants };
 }
 
 export async function callDetect(file: File, apiKey: string): Promise<DetectResponse> {

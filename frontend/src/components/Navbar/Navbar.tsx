@@ -34,7 +34,7 @@ export default function Navbar() {
             className={`nav-link ${isActive('/') ? 'active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            Accueil
+            Home
           </Link>
           <Link
             to="/docs"
@@ -48,7 +48,7 @@ export default function Navbar() {
             className={`nav-link ${isActive('/pricing') ? 'active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            Tarifs
+            Pricing
           </Link>
 
           {isAuthenticated ? (
@@ -70,7 +70,7 @@ export default function Navbar() {
               <div className="nav-user-section">
                 <div className="nav-credits">
                   <Zap size={14} />
-                  <span>{credits} crédits</span>
+                  <span>{credits} credits</span>
                 </div>
                 <div className="nav-user-info">
                   <span className="nav-email">{email}</span>
@@ -87,14 +87,14 @@ export default function Navbar() {
                 className="nav-btn-ghost"
                 onClick={() => setMobileOpen(false)}
               >
-                Connexion
+                Log in
               </Link>
               <Link
                 to="/register"
                 className="nav-btn-primary"
                 onClick={() => setMobileOpen(false)}
               >
-                Commencer gratuitement
+                Start for free
               </Link>
             </div>
           )}

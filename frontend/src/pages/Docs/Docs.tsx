@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Book, ScanText, Eraser, Search, Key, ChevronDown, ChevronRight,
-  Copy, Check, Zap, ArrowRight
+  Copy, Check, Zap, ArrowRight, Server
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import './Docs.css';
@@ -26,40 +26,40 @@ const endpoints: Endpoint[] = [
     id: 'ocr',
     method: 'POST',
     path: '/api/ocr',
-    title: 'OCR — Extraction de texte',
-    description: 'Extrait le texte contenu dans une image. Supporte les documents, photos, captures d\'écran et plus encore.',
+    title: 'OCR — Text Extraction',
+    description: 'Extracts text contained in an image. Supports documents, photos, screenshots, and more.',
     icon: <ScanText size={20} />,
     color: 'violet',
     headers: [
-      { key: 'x-api-key', value: 'votre_clé_api', description: 'Votre clé API unique' },
-      { key: 'Content-Type', value: 'multipart/form-data', description: 'Format de la requête' },
+      { key: 'x-api-key', value: 'your_api_key', description: 'Your unique API key' },
+      { key: 'Content-Type', value: 'multipart/form-data', description: 'Request format' },
     ],
-    body: 'file: Fichier image (PNG, JPG, WEBP) — max 10 Mo',
+    body: 'file: Image file (PNG, JPG, WEBP) — max 10 MB',
     responseExample: `{
-  "texte_extrait": "Bonjour le monde !\\nCeci est un texte extrait...",
+  "extracted_text": "Hello world!\\nThis is an extracted text...",
   "credits_restants": 99
 }`,
     curlExample: `curl -X POST http://localhost:8000/api/ocr \\
-  -H "x-api-key: votre_clé_api" \\
+  -H "x-api-key: your_api_key" \\
   -F "file=@image.png"`,
   },
   {
     id: 'remove-bg',
     method: 'POST',
     path: '/api/remove-bg',
-    title: 'Remove BG — Suppression de fond',
-    description: 'Supprime automatiquement l\'arrière-plan d\'une image et retourne un PNG avec fond transparent.',
+    title: 'Remove BG — Background Removal',
+    description: 'Automatically removes the background of an image and returns a PNG with a transparent background.',
     icon: <Eraser size={20} />,
     color: 'cyan',
     headers: [
-      { key: 'x-api-key', value: 'votre_clé_api', description: 'Votre clé API unique' },
-      { key: 'Content-Type', value: 'multipart/form-data', description: 'Format de la requête' },
+      { key: 'x-api-key', value: 'your_api_key', description: 'Your unique API key' },
+      { key: 'Content-Type', value: 'multipart/form-data', description: 'Request format' },
     ],
-    body: 'file: Fichier image (PNG, JPG, WEBP) — max 10 Mo',
-    responseExample: `Réponse binaire : image/png
-(Image PNG avec fond transparent)`,
+    body: 'file: Image file (PNG, JPG, WEBP) — max 10 MB',
+    responseExample: `Binary response: image/png
+(PNG image with transparent background)`,
     curlExample: `curl -X POST http://localhost:8000/api/remove-bg \\
-  -H "x-api-key: votre_clé_api" \\
+  -H "x-api-key: your_api_key" \\
   -F "file=@photo.jpg" \\
   -o result.png`,
   },
@@ -67,15 +67,15 @@ const endpoints: Endpoint[] = [
     id: 'detect',
     method: 'POST',
     path: '/api/detect-objects',
-    title: 'Detect — Détection d\'objets',
-    description: 'Détecte et identifie les objets présents dans une image avec leur position et score de confiance.',
+    title: 'Detect — Object Detection',
+    description: 'Detects and identifies objects present in an image along with their bounding boxes and confidence scores.',
     icon: <Search size={20} />,
     color: 'emerald',
     headers: [
-      { key: 'x-api-key', value: 'votre_clé_api', description: 'Votre clé API unique' },
-      { key: 'Content-Type', value: 'multipart/form-data', description: 'Format de la requête' },
+      { key: 'x-api-key', value: 'your_api_key', description: 'Your unique API key' },
+      { key: 'Content-Type', value: 'multipart/form-data', description: 'Request format' },
     ],
-    body: 'file: Fichier image (PNG, JPG, WEBP) — max 10 Mo',
+    body: 'file: Image file (PNG, JPG, WEBP) — max 10 MB',
     responseExample: `{
   "detections": [
     {
@@ -88,10 +88,11 @@ const endpoints: Endpoint[] = [
       "confidence": 0.87,
       "bbox": [400, 200, 600, 350]
     }
-  ]
+  ],
+  "credits_restants": 99
 }`,
     curlExample: `curl -X POST http://localhost:8000/api/detect-objects \\
-  -H "x-api-key: votre_clé_api" \\
+  -H "x-api-key: your_api_key" \\
   -F "file=@photo.jpg"`,
   },
 ];
@@ -115,12 +116,12 @@ export default function Docs() {
     <div className="docs">
       <div className="docs-header">
         <div className="docs-header-icon">
-          <Book size={28} />
+          <Server size={28} />
         </div>
-        <h1>Documentation API</h1>
+        <h1>API Documentation</h1>
         <p>
-          Tout ce dont vous avez besoin pour intégrer nos services de computer vision
-          dans vos applications.
+          Everything you need to integrate our computer vision services
+          into your applications.
         </p>
       </div>
 
@@ -128,21 +129,21 @@ export default function Docs() {
       <div className="docs-section">
         <h2>
           <Zap size={20} />
-          Démarrage rapide
+          Quick Start
         </h2>
 
         <div className="quickstart-steps">
           <div className="qs-step">
             <div className="qs-step-num">1</div>
             <div className="qs-step-content">
-              <h3>Créez un compte</h3>
+              <h3>Create an account</h3>
               <p>
                 {isAuthenticated ? (
-                  <>Vous êtes déjà connecté ! ✓</>
+                  <>You are already logged in! ✓</>
                 ) : (
                   <>
-                    <Link to="/register">Inscrivez-vous gratuitement</Link> pour recevoir
-                    votre clé API et 100 crédits.
+                    <Link to="/register">Sign up for free</Link> to receive
+                    your API key and 100 free credits.
                   </>
                 )}
               </p>
@@ -152,10 +153,9 @@ export default function Docs() {
           <div className="qs-step">
             <div className="qs-step-num">2</div>
             <div className="qs-step-content">
-              <h3>Récupérez votre clé API</h3>
+              <h3>Get your API key</h3>
               <p>
-                Depuis votre <Link to="/dashboard">dashboard</Link>, copiez votre clé API
-                unique.
+                From your <Link to="/dashboard">dashboard</Link>, copy your unique API key.
               </p>
             </div>
           </div>
@@ -163,9 +163,9 @@ export default function Docs() {
           <div className="qs-step">
             <div className="qs-step-num">3</div>
             <div className="qs-step-content">
-              <h3>Faites votre premier appel</h3>
+              <h3>Make your first call</h3>
               <p>
-                Envoyez une requête HTTP POST avec votre image et votre clé API.
+                Send an HTTP POST request with your image and your API key.
               </p>
             </div>
           </div>
@@ -176,32 +176,32 @@ export default function Docs() {
       <div className="docs-section">
         <h2>
           <Key size={20} />
-          Authentification
+          Authentication
         </h2>
 
         <div className="docs-card">
           <p>
-            Toutes les requêtes API doivent inclure votre clé API dans l'en-tête HTTP
+            All API requests must include your API key in the HTTP header
             <code>x-api-key</code>.
           </p>
 
           <div className="docs-code-block">
             <div className="docs-code-header">
-              <span>En-tête requis</span>
+              <span>Required Header</span>
               <button
                 className="copy-btn"
-                onClick={() => copyCode('x-api-key: votre_clé_api', 'auth-header')}
+                onClick={() => copyCode('x-api-key: your_api_key', 'auth-header')}
               >
                 {copiedId === 'auth-header' ? <Check size={14} /> : <Copy size={14} />}
               </button>
             </div>
-            <pre><code>x-api-key: votre_clé_api</code></pre>
+            <pre><code>x-api-key: your_api_key</code></pre>
           </div>
 
           <div className="docs-info">
             <p>
-              <strong>Système de crédits :</strong> Chaque appel API consomme 1 crédit.
-              Les nouveaux comptes reçoivent 100 crédits gratuits.
+              <strong>Credit System:</strong> Each API call consumes 1 credit.
+              New accounts receive 100 free credits.
             </p>
           </div>
         </div>
@@ -234,12 +234,12 @@ export default function Docs() {
                   <p className="endpoint-desc">{ep.description}</p>
 
                   {/* Headers */}
-                  <h4>En-têtes</h4>
+                  <h4>Headers</h4>
                   <table className="docs-table">
                     <thead>
                       <tr>
-                        <th>Clé</th>
-                        <th>Valeur</th>
+                        <th>Key</th>
+                        <th>Value</th>
                         <th>Description</th>
                       </tr>
                     </thead>
@@ -255,11 +255,11 @@ export default function Docs() {
                   </table>
 
                   {/* Body */}
-                  <h4>Corps de la requête</h4>
+                  <h4>Request Body</h4>
                   <div className="docs-param">{ep.body}</div>
 
                   {/* cURL Example */}
-                  <h4>Exemple cURL</h4>
+                  <h4>cURL Example</h4>
                   <div className="docs-code-block">
                     <div className="docs-code-header">
                       <span>Terminal</span>
@@ -274,10 +274,10 @@ export default function Docs() {
                   </div>
 
                   {/* Response */}
-                  <h4>Exemple de réponse</h4>
+                  <h4>Response Example</h4>
                   <div className="docs-code-block">
                     <div className="docs-code-header">
-                      <span>Réponse</span>
+                      <span>Response</span>
                     </div>
                     <pre><code>{ep.responseExample}</code></pre>
                   </div>
@@ -291,11 +291,11 @@ export default function Docs() {
       {/* CTA */}
       {!isAuthenticated && (
         <div className="docs-cta">
-          <h3>Prêt à essayer ?</h3>
-          <p>Créez votre compte et testez les APIs avec 100 crédits gratuits.</p>
+          <h3>Ready to begin?</h3>
+          <p>Create your account and test our APIs with 100 free credits.</p>
           <Link to="/register" className="btn btn-primary btn-md">
             <Zap size={16} />
-            Commencer gratuitement
+            Start for free
             <ArrowRight size={16} />
           </Link>
         </div>

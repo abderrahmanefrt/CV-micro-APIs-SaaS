@@ -10,4 +10,8 @@ router = APIRouter()
 async def detect_objects(file: UploadFile = File(...), utilisateur: User = Depends(verifier_api_key), db: Session = Depends(get_db)):
     image_bytes = await file.read()
     resultats = detecter_objets(image_bytes)
-    return {"detections": resultats}
+    
+    utilisateur.credits -= 1
+    db.commit()
+    
+    return {"detections": resultats, "credits_restants": utilisateur.credits}
