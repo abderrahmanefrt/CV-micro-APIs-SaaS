@@ -31,7 +31,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const res = await registerUser(email, password);
-      login(res.email, res.api_key);
+      login(res.email, res.api_key, res.credits);
       navigate('/dashboard');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Error during registration');

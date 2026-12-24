@@ -13,6 +13,11 @@ def detecter_objets(image_bytes: bytes) -> list:
         for box in resultat.boxes:
             classe = modele.names[int(box.cls[0])]
             confiance = float(box.conf[0])
-            detections.append({"objet": classe, "confiance": round(confiance, 2)})
+            detections.append({
+                "label": classe,
+                "confidence": round(confiance, 2),
+                # [x1, y1, x2, y2] en pixels
+                "bbox": [round(v) for v in box.xyxy[0].tolist()],
+            })
     
     return detections

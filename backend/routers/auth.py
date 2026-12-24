@@ -30,7 +30,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Un utilisateur avec cet email existe déjà")
         
     nouvel_utilisateur = create_user(db, user.email, user.password)
-    return {"email": nouvel_utilisateur.email, "api_key": nouvel_utilisateur.api_key}
+    return {"email": nouvel_utilisateur.email, "api_key": nouvel_utilisateur.api_key, "credits": nouvel_utilisateur.credits}
 
 @router.post("/api/login")
 def login(user: UserLogin, db: Session = Depends(get_db)):
@@ -41,4 +41,4 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
     if not pwd_context.verify(user.password, db_user.hashed_password):
         raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
         
-    return {"email": db_user.email, "api_key": db_user.api_key}
+    return {"email": db_user.email, "api_key": db_user.api_key, "credits": db_user.credits}

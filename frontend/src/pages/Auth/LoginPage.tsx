@@ -20,7 +20,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const res = await loginUser(email, password);
-      login(res.email, res.api_key);
+      login(res.email, res.api_key, res.credits);
       navigate('/dashboard');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Invalid credentials');

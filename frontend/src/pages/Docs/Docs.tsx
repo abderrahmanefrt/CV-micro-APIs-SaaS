@@ -36,7 +36,7 @@ const endpoints: Endpoint[] = [
     ],
     body: 'file: Image file (PNG, JPG, WEBP) — max 10 MB',
     responseExample: `{
-  "extracted_text": "Hello world!\\nThis is an extracted text...",
+  "texte_extrait": "Hello world!\\nThis is an extracted text...",
   "credits_restants": 99
 }`,
     curlExample: `curl -X POST http://localhost:8000/api/ocr \\

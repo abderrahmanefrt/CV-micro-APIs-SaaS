@@ -6,7 +6,7 @@ interface AuthContextType {
   email: string | null;
   credits: number;
   isAuthenticated: boolean;
-  login: (email: string, apiKey: string) => void;
+  login: (email: string, apiKey: string, credits: number) => void;
   logout: () => void;
   updateCredits: (credits: number) => void;
 }
@@ -29,13 +29,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = (email: string, apiKey: string) => {
+  const login = (email: string, apiKey: string, credits: number) => {
     setApiKey(apiKey);
     setEmail(email);
-    setCredits(100);
+    setCredits(credits);
     localStorage.setItem('visionapi_key', apiKey);
     localStorage.setItem('visionapi_email', email);
-    localStorage.setItem('visionapi_credits', '100');
+    localStorage.setItem('visionapi_credits', credits.toString());
   };
 
   const logout = () => {

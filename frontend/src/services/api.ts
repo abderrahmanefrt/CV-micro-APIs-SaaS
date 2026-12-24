@@ -3,6 +3,7 @@ const API_BASE = 'http://localhost:8000';
 export interface RegisterResponse {
   email: string;
   api_key: string;
+  credits: number;
 }
 
 export interface OcrResponse {

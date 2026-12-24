@@ -37,7 +37,7 @@ Passwords are hashed with bcrypt. Each account has a unique, randomly generated 
 
 ## Getting started
 
-You need Python 3.10 or later, Node.js 20.19 or later, and a PostgreSQL database.
+You need Python 3.12 or later, Node.js 20.19 or later, and a PostgreSQL database.
 
 ### 1. Back-end
 
@@ -51,10 +51,9 @@ Activate the environment with `.venv\Scripts\activate` on Windows or `source .ve
 
 ```bash
 pip install -r requirements.txt
-pip install sqlalchemy psycopg2-binary python-dotenv passlib bcrypt easyocr "rembg[cpu]" ultralytics
 ```
 
-The second command is needed because `requirements.txt` does not list the database, authentication and vision packages yet.
+The vision packages include PyTorch, so allow a few gigabytes of disk space.
 
 Create a `backend/.env` file pointing to your database:
 
@@ -93,10 +92,10 @@ curl -X POST http://localhost:8000/api/register \
 ```
 
 ```json
-{ "email": "you@example.com", "api_key": "<your 32-character key>" }
+{ "email": "you@example.com", "api_key": "<your 32-character key>", "credits": 100 }
 ```
 
-`POST /api/login` takes the same body and returns the same response.
+`POST /api/login` takes the same body and returns the same fields, with your current credits.
 
 **Extract text:**
 
@@ -125,10 +124,14 @@ curl -X POST http://localhost:8000/api/detect-objects \
 
 ```json
 {
-  "detections": [{ "objet": "person", "confiance": 0.91 }],
+  "detections": [
+    { "label": "person", "confidence": 0.91, "bbox": [120, 50, 380, 450] }
+  ],
   "credits_restants": 97
 }
 ```
+
+`bbox` is `[x1, y1, x2, y2]` in pixels.
 
 ### Errors
 
@@ -158,10 +161,9 @@ frontend/src/
 
 ## Known limitations
 
-- The playground expects `label` and `confidence`, while the API returns `objet` and `confiance`. Detected objects are counted correctly, but their names and scores do not display.
-- The API does not return bounding boxes yet.
+- The playground lists detected objects but does not draw their boxes on the image.
 - Unreadable or oversized images are not handled cleanly.
-- After logging in, the dashboard shows 100 credits until the next API call.
+- Reloading the dashboard or playground page sends you back to the login page.
 - The paid plans on the pricing page are a preview.
 
 ## Roadmap
