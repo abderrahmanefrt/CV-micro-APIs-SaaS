@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 
 interface AuthContextType {
@@ -13,21 +13,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [apiKey, setApiKey] = useState<string | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
-  const [credits, setCredits] = useState(100);
+// Read before the first render, so protected pages do not redirect to login on reload.
+function readSavedSession() {
+  const apiKey = localStorage.getItem('visionapi_key');
+  const email = localStorage.getItem('visionapi_email');
+  const credits = localStorage.getItem('visionapi_credits');
+  if (!apiKey || !email) return null;
+  return { apiKey, email, credits: credits ? parseInt(credits, 10) : 100 };
+}
 
-  useEffect(() => {
-    const savedKey = localStorage.getItem('visionapi_key');
-    const savedEmail = localStorage.getItem('visionapi_email');
-    const savedCredits = localStorage.getItem('visionapi_credits');
-    if (savedKey && savedEmail) {
-      setApiKey(savedKey);
-      setEmail(savedEmail);
-      setCredits(savedCredits ? parseInt(savedCredits) : 100);
-    }
-  }, []);
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [saved] = useState(readSavedSession);
+  const [apiKey, setApiKey] = useState<string | null>(saved?.apiKey ?? null);
+  const [email, setEmail] = useState<string | null>(saved?.email ?? null);
+  const [credits, setCredits] = useState(saved?.credits ?? 100);
 
   const login = (email: string, apiKey: string, credits: number) => {
     setApiKey(apiKey);

@@ -163,7 +163,6 @@ frontend/src/
 
 - The playground lists detected objects but does not draw their boxes on the image.
 - Unreadable or oversized images are not handled cleanly.
-- Reloading the dashboard or playground page sends you back to the login page.
 - The paid plans on the pricing page are a preview.
 
 ## Roadmap
